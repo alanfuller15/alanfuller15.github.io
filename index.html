@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alan Fuller — AI-assisted research</title>
+<meta name="description" content="Alan Fuller builds AI research systems that check their own work: a self-steering research engine, computer-assisted results in extremal graph theory and moiré physics, and an honest study of static-analysis consensus.">
+<meta property="og:title" content="Alan Fuller — AI-assisted research">
+<meta property="og:description" content="A self-steering AI research engine, the results it produced, and how every claim was checked.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital@0;1&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a research bulletin; every claim at exactly the strength it was proved.
+   IDEA: the research engine itself as the centrepiece, with the results it produced as its output.
+   PICTURE: the engine loop — worker, fresh challenger, exact checker, statement audit — drawn live.
+   COLOUR and TYPE: white, ink, one deep teal; Libre Caslon Text titles, Inter body.
+   LAYOUT: title band with loop; figure row; engine; results ledger; verification; audit study; methods; limits. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1416);--ink:light-dark(#14161a,#e6ecec);--mute:light-dark(#5b6168,#9aa6a8);--teal:light-dark(#0b5d63,#5fc3c8);--rule:light-dark(#d9dde0,#24302f);--soft:light-dark(#f2f6f6,#121d1f)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Libre Caslon Text",Georgia,serif;font-weight:400;line-height:1.08;text-wrap:balance;margin:0 0 .5em}
+h1{font-size:clamp(34px,5.4vw,54px)}h2{font-size:clamp(25px,3vw,33px)}h3{font-size:21px;margin:1.4em 0 .4em}
+p{max-width:68ch}a{color:var(--teal)}.band{padding:clamp(30px,4.5vw,68px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}.alt{background:var(--soft)}
+.note{font-size:13px;color:var(--mute)}.scroll{overflow-x:auto}html{scroll-padding-top:64px;scroll-behavior:smooth}
+.tag{display:inline-block;font-size:13px;padding:1px 8px;border-radius:3px;background:var(--soft);color:var(--teal);white-space:nowrap;margin:2px 4px 2px 0}.alt .tag{background:var(--bg)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--rule)}
+.top .wrap{display:flex;gap:22px;align-items:center;padding:12px max(5vw,16px);font-size:14px}
+.top b{font-family:"Libre Caslon Text",Georgia,serif;font-weight:400;font-size:17px;margin-inline-end:auto;white-space:nowrap}
+.top nav{display:flex;gap:18px;overflow-x:auto}.top nav a{flex:none;color:var(--ink);text-decoration:none}.top nav a:hover{color:var(--teal)}
+@media(max-width:700px){.top nav{display:none}}
+</style>
+<header class="top"><div class="wrap"><b>Alan Fuller</b><nav><a href="#engine">Research engine</a><a href="#results">Results</a><a href="#checks">Verification</a><a href="#audit">Consensus study</a><a href="#methods">Methods</a><a href="#contact">Contact</a></nav></div></header>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(20px,4vw,56px);align-items:center}
+.claim{font-family:"Libre Caslon Text",Georgia,serif;font-size:clamp(19px,2vw,23px);line-height:1.45;border-left:3px solid var(--teal);padding-left:18px;margin:20px 0}
+.fig{position:relative;min-height:420px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.cap{font-size:14px;color:var(--mute);margin-top:8px}
+@keyframes flow{to{stroke-dashoffset:-24}}.flow{stroke-dasharray:6 6;animation:flow 1.6s linear infinite}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band"><div class="wrap hero">
+  <div>
+    <h1>AI research systems that check their own work</h1>
+    <p class="claim">I build research engines out of AI models, point them at open problems in mathematics and physics, and publish only what an independent checker has replayed.</p>
+    <p>I am an independent researcher and a former Navy nuclear electrician. Over the past year I have run teams of Claude and ChatGPT agents on open problems. The engine below took a case of an Erdős conjecture from open to a computer-assisted proof. It also produced certified results in twisted-graphene physics, and it learned to steer itself. Every result on this page says how it was checked and what is still unproved. None of it has been peer reviewed.</p>
+  </div>
+  <figure style="margin:0">
+    <div class="fig"><svg id="loop" role="img" aria-label="The research engine loop: a worker proposes a move, a fresh challenger reads only the checkpoint, an exact checker replays every certificate, a statement audit compares the claim with the theorem, and only then is a result written up"></svg></div>
+    <figcaption class="cap">The engine loop. A worker and a fresh challenger propose the next move. Nothing reaches a write-up until an independently written checker has replayed it and the wording has passed a statement audit.</figcaption>
+  </figure>
+</div></section>
+
+<style>
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));border-top:2px solid var(--ink)}
+.f{padding:18px 18px 18px 0;border-bottom:1px solid var(--rule)}
+.f b{display:block;font-family:"Libre Caslon Text",Georgia,serif;font-weight:400;font-size:clamp(32px,4vw,44px);line-height:1;color:var(--teal);white-space:nowrap}
+.f span{display:block;font-size:15px;margin-top:8px;max-width:32ch}
+</style>
+<section class="band alt"><div class="wrap">
+  <div class="figs" id="figs"></div>
+</div></section>
+
+<style>
+table{border-collapse:collapse;width:100%}th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--rule)}th{font-size:14px;color:var(--mute);font-weight:600;border-bottom:2px solid var(--ink)}
+.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px)}
+.bars{display:grid;gap:12px;margin:18px 0}.bar{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 4em;gap:12px;align-items:center;font-size:15px}
+.track{height:14px;background:var(--soft);border-radius:2px}.fill{height:100%;background:var(--teal);border-radius:2px}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}.bar{grid-template-columns:minmax(0,1fr) 3.5em}.bar .track{grid-column:1/-1;grid-row:2}}
+</style>
+<section class="band" id="engine"><div class="wrap">
+  <h2>A research engine that learns to steer itself</h2>
+  <div class="two">
+    <div>
+      <p>Most progress in the graph theory work came when someone read a checkpoint from outside the working session and suggested a change of approach. I tried to automate that outside reader, then tested it blind before trusting it.</p>
+      <p><b>Blind replay.</b> From 123 checkpoints I extracted 191 proposed moves with their outcomes and held out the last 41. Each proposer saw only a checkpoint, with every forward-looking line removed, and was scored against the move that actually worked.</p>
+      <div class="bars" id="bars"></div>
+      <p>Case by case, the fresh reader beat the checkpoint's own suggestion 17 times and lost twice (two-sided sign test, p ≈ 0.0007). Retrieval of past methods did not help, even for moves borrowed from other problems. In a later small comparison the working session won 6–3 against a fresh reader, so the live engine runs one worker proposal plus one fresh challenger, and adds readers when they disagree or progress stalls.</p>
+    </div>
+    <div>
+      <h3 style="margin-top:0">Live runs</h3>
+      <p>Over more than twenty live passes on a graph-theory frontier and on cold test problems, the engine needed no outside interventions. It produced the Petersen-local result listed below on its own.</p>
+      <p>On a hard planted problem it failed within its three-pass limit after rejecting five routes, then found the right representation on a fourth pass. The lesson it recorded: gate a method on the quantity that actually controls its cost (the live set of a sweep, 2 vertices) rather than a proxy for it (the component size, 92 to 108 vertices).</p>
+      <h3>How the org is built</h3>
+      <p>Two competing agent teams work the same problem. ChatGPT does most of the computation and proof search; Claude acts as the independent reviewer and sets direction. Every input and output is ledgered in a repository, and a written charter sets the rules: claims carry a provenance tier, and saved files outrank anyone's summary of them.</p>
+      <p class="note">Small samples: 27 held-out moves and a 9-game follow-up. These figures show a working method, not a benchmark.</p>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.ledger{border-top:2px solid var(--ink)}
+.row{display:grid;grid-template-columns:minmax(0,16em) minmax(0,1fr);gap:20px;padding:18px 0;border-bottom:1px solid var(--rule)}
+.row h3{margin:0 0 6px;font-size:20px}.row .st{font-size:13px;color:var(--mute)}
+.thm{font-family:"Libre Caslon Text",Georgia,serif;font-size:18px;line-height:1.5;margin:0 0 10px}
+@media(max-width:640px){.row{grid-template-columns:minmax(0,1fr);gap:6px}}
+</style>
+<section class="band alt" id="results"><div class="wrap">
+  <h2>What the engine produced</h2>
+  <p>Each result is stated at exactly the strength proved. Citations point to the published theorems the proofs build on.</p>
+  <div class="ledger" id="res"></div>
+</div></section>
+
+<section class="band" id="checks"><div class="wrap">
+  <h2>How a claim earns its place on this page</h2>
+  <p>AI models are fluent, fast and sometimes wrong in ways that read as right. I treat that as an engineering problem: every claim passes checks that do not depend on the model that made it.</p>
+  <table class="stack"><thead><tr><th style="width:24%">Check</th><th>What it catches</th><th>Where it ran</th></tr></thead><tbody id="ck"></tbody></table>
+</div></section>
+
+<section class="band alt" id="audit"><div class="wrap">
+  <div class="two">
+    <div>
+      <h2>Do security scanners that agree find more real bugs?</h2>
+      <p><a href="https://github.com/alanfuller15/audit">audit</a> merges findings from several static-analysis tools and ranks the ones where independent tools agree. I tested the idea against real vulnerability ground truth from the Lipp et al. ISSTA'22 corpus: 192 validated CVEs across 27 projects.</p>
+      <p>Functions flagged by two or more tools were about <b>1.5× more likely</b> to contain a real CVE than size-matched functions flagged by one (1.54% vs 1.02%). A bootstrap across the nine projects puts the range at roughly 1.0× to 2.6×. Uncontrolled, the gap looks like 2.7×; about 40% of it is just function size.</p>
+    </div>
+    <div>
+      <h3 style="margin-top:0">What I published against my own tool</h3>
+      <p>The effect is a threshold, not a score: three agreeing tools were no better than two. At least 22.6% of measured agreements were one tool's rule agreeing with a rule ported from it, which is not independent evidence at all.</p>
+      <p>Most important, the ranker itself did <b>not</b> beat a size-matched baseline. Ranking files by size alone scored higher on ROC-AUC. Earlier performance figures in the README did not survive controlled baselines, so I removed them and wrote up the negative result in the repository.</p>
+      <p><span class="tag">public repo</span><span class="tag">negative result</span><span class="tag">size-controlled</span></p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="methods"><div class="wrap">
+  <h2>Methods worth reusing</h2>
+  <p>Most of the progress came from changing how a problem was represented, not from more computation. Each method is paired with when to reach for it and one place it worked.</p>
+  <table class="stack"><thead><tr><th style="width:24%">Method</th><th>When to try it</th><th>Where it worked</th></tr></thead><tbody id="mt"></tbody></table>
+</div></section>
+
+<style>
+.contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px 40px;border-top:2px solid var(--ink);padding-top:18px}
+.contact div{font-size:15px}.contact b{display:block;font-size:14px;color:var(--mute);font-weight:600}.contact span{white-space:nowrap}
+</style>
+<footer class="band alt" id="contact"><div class="wrap">
+  <div class="two">
+    <div>
+      <h2>About</h2>
+      <p>Ten years in the Navy nuclear program as an Electrician's Mate First Class: qualified Electrical Operator and Shutdown Reactor Operator on USS Wyoming, then shop supervisor and Shipyard Duty Officer at Norfolk Naval Shipyard, where I directed 30 reviewers checking work packages for technical adequacy. I now maintain critical telecom power systems across rural Alaska for GCI and am completing a B.S. in Full Stack Development at Arizona State University.</p>
+      <p>The nuclear program taught me that the written procedure is the safety case. I run AI research the same way.</p>
+    </div>
+    <div>
+      <h2>Contact</h2>
+      <div class="contact">
+        <div><b>Email</b><span>alanfuller15@gmail.com</span></div>
+        <div><b>Phone</b><span>(252) 548-3122</span></div>
+        <div><b>GitHub</b><a href="https://github.com/alanfuller15">github.com/alanfuller15</a></div>
+        <div><b>LinkedIn</b><a href="https://linkedin.com/in/alan-fuller94">linkedin.com/in/alan-fuller94</a></div>
+        <div><b>Based in</b>Palmer, Alaska</div>
+      </div>
+    </div>
+  </div>
+  <p class="note" style="margin-top:28px">Disclosure: computation and much of the reasoning were done with AI models (ChatGPT for most computation and proof search, Claude for review, direction and help building this page). The structural theorems cited are published; the computational parts and the arguments joining them have not been reviewed outside the project. Corrections are welcome.</p>
+</div></footer>
+
+<script>
+{
+const esc=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const s=document.getElementById('loop');
+const N=[["Worker proposes","the next move"],["Fresh challenger","reads checkpoint only"],["Exact checker","independent replay"],["Statement audit","word-by-word"],["Write-up","claims at proved strength"]];
+const draw=()=>{const W=s.clientWidth,H=s.clientHeight,cx=W/2,cy=H/2,nar=W<520,bw=nar?Math.min(132,W*.36):Math.min(170,W*.36),bh=nar?38:52,R=Math.min(W/2-bw/2-6,H/2-bh/2-6);
+ const P=N.map((_,i)=>{const a=-Math.PI/2+i*2*Math.PI/N.length;return[cx+R*Math.cos(a),cy+R*Math.sin(a)]});
+ let o=`<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="var(--teal)" stroke-width="2" class="flow" stroke-opacity=".7"/>`;
+ o+=`<text x="${cx}" y="${cy-4}" text-anchor="middle" font-family="Libre Caslon Text,Georgia,serif" font-size="${nar?14:19}" fill="var(--ink)">open problem</text>`+(nar?'':`<text x="${cx}" y="${cy+18}" text-anchor="middle" font-size="13" fill="var(--mute)" font-family="Inter,sans-serif">ledgered in git</text>`);
+ P.forEach(([x,y],i)=>{const last=i===N.length-1,fg=last?'var(--bg)':'var(--ink)';o+=`<rect x="${x-bw/2}" y="${y-bh/2}" width="${bw}" height="${bh}" rx="4" fill="${last?'var(--teal)':'var(--bg)'}" stroke="var(--ink)" stroke-width="1.5"/>`+(nar?`<text x="${x}" y="${y+4.5}" text-anchor="middle" font-size="12.5" font-weight="600" font-family="Inter,sans-serif" fill="${fg}">${esc(N[i][0])}</text>`:`<text x="${x}" y="${y-3}" text-anchor="middle" font-size="14" font-weight="600" font-family="Inter,sans-serif" fill="${fg}">${esc(N[i][0])}</text><text x="${x}" y="${y+15}" text-anchor="middle" font-size="12" font-family="Inter,sans-serif" fill="${last?'var(--bg)':'var(--mute)'}">${esc(N[i][1])}</text>`)});
+ s.innerHTML=o};
+const ro=new ResizeObserver(draw);ro.observe(s);
+
+const F=[["6,311","exact rational certificates in one proof, each replayed by an independently written checker"],["21 of 27","held-out moves matched by the engine's fresh reader, versus 6 for following the checkpoint's own advice"],["p ≈ 0.0007","sign test, fresh reader against the checkpoint's own suggestion, 17 wins to 2"],["1.5×","real-CVE rate where two scanners agree, size-matched; ranker still failed its baseline, and I published that"]];
+document.getElementById('figs').innerHTML=F.map(([a,b])=>`<div class="f"><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join('');
+
+const B=[["Fresh reader, checkpoint only",21],["Fresh reader plus method notes and retrieval",18],["Follow the checkpoint's own first suggestion",6]];
+document.getElementById('bars').innerHTML=B.map(([l,v])=>`<div class="bar"><span>${esc(l)}</span><div class="track"><div class="fill" style="width:${(v/27*100).toFixed(1)}%"></div></div><span class="num">${v} / 27</span></div>`).join('');
+
+const RS=[
+["Sparse halves above minimum degree n/3","Extremal graph theory · computer-assisted","Every triangle-free graph on n vertices with minimum degree greater than n/3 has a set of ⌊n/2⌋ vertices spanning at most n²/50 edges.","This is the case δ > n/3 of Erdős's sparse-half conjecture; the general conjecture is open. Earlier published thresholds were 2n/5, 5n/14 and 10n/29. The proof reduces, via the strong Brandt–Thomassé theorem of Łuczak, Polcyn and Reiher, to Andrásfai blow-ups (Bedenknecht, Mota, Reiher and Schacht) and Vega blow-ups, closed with 6,311 exact certificates and 107 exactly excluded regions, worst bound ≈ 0.0199999880 < 1/50. The bound is sharp: the balanced blow-up of the five-cycle attains it. Sent privately to researchers in the area for review.",["exact replay","statement audit","not peer reviewed"]],
+["An explicit Petersen-local version","Produced by the self-steering engine","Near a balanced Petersen blow-up (minimum degree ≥ 0.29n, class sizes within 0.0001n of balance, within 0.0001n² edge edits) some ⌊n/2⌋-set spans at most n²/50 edges, with equality only for the balanced complete blow-up.","Norin and Yepremyan already prove qualitative local existence here. This adds an explicit radius of 10⁻⁴ and uniqueness of equality throughout that box, under the extra degree assumption.",["engine result","local","not peer reviewed"]],
+["At exactly n/3: reductions and what is open","Status report","The boundary case δ = n/3 is not proved.","Two reductions: saturation at δ ≥ n/3 is unique, and a small linear program decides whether a graph can be tilted above n/3. When it fails, its dual is exactly a failed Łuczak–Polcyn–Reiher sequence. What remains is organised into finite frame families, each recorded as explicit inequalities.",["open","reductions"]],
+["Certified magic angles of twisted bilayer graphene","Moiré physics · computer-assisted","Rigorous enclosures, realness and simplicity of the first five real magic angles of the chiral TBG model, with a proof that α₁ and α₂ come first.","Written as a draft for a specialist reviewer, alongside a public 3D map of the model's resolvent over complex α showing the certified angles and the proven empty intervals.",["interval arithmetic","review draft"],"https://claude.ai/artifact/AW4ikMiscCCVtAYcr3ZPWS"],
+["Erdős #128, order-24 case search","Search with an evidence ledger","A case-tree search with every group labelled by its evidence level: producer run, frozen re-run, sampled, or independent replay.","The point of the board is that a reader can see, group by group, how strongly each result is backed.",["evidence levels","public board"],"https://claude.ai/artifact/2VdBV2uFhJy4ZkCeEH32Uq"]];
+document.getElementById('res').innerHTML=RS.map(([t,k,th,d,tags,u])=>`<div class="row"><div><h3>${u?`<a href="${esc(u)}">${esc(t)}</a>`:esc(t)}</h3><div class="st">${esc(k)}</div></div><div><p class="thm">${esc(th)}</p><p>${esc(d)}</p>${tags.map(g=>`<span class="tag">${esc(g)}</span>`).join('')}</div></div>`).join('');
+
+const CK=[
+["Independent replay","Results that only hold inside the code that produced them.","A second checker, written from the specification alone, replayed all 6,311 certificates."],
+["Statement audit","A claim that drifts in strength, such as 'at most' becoming 'fewer than'.","Every sensitive word in the sparse-halves theorem kept an example that breaks if the word changes; the pentagon blow-up guards 'at most'."],
+["Blind evaluation","Trusting a new method because it sounds right.","The fresh-reader proposer was scored on 27 held-out moves with forward-looking text removed before it went live."],
+["Size-matched baselines","Signals that are really a proxy for something boring.","The scanner-consensus effect shrank from 2.7× to 1.5× once function size was controlled, and the ranker failed."],
+["Tiered provenance","Treating a fact the model tested itself as externally verified.","Every claim in the research charter is tagged self-tested, fetched, or externally verified."],
+["Artifact beats summary","Handoff notes that say work is done when the files disagree.","Session restarts check the saved files first; summaries are hypotheses until confirmed."]];
+document.getElementById('ck').innerHTML=CK.map(r=>'<tr>'+r.map((c,i)=>`<td${i?'':' style="font-weight:600"'}>${esc(c)}</td>`).join('')+'</tr>').join('');
+
+const M=[
+["Saturate, then recheck the hypotheses","Before designing a proof for a hard case, add every edge the class allows and see whether the case still exists.","A 24-vertex circulant at the boundary became a strict-degree Andrásfai blow-up after saturation."],
+["Read structure from a dual","When a linear program fails, its dual certificate is often a named combinatorial object.","The tilt program's dual is exactly a failed Łuczak–Polcyn–Reiher sequence."],
+["Replace a relaxation with the exact region","If a failing certificate's worst point sits at a corner of a convex relaxation, test that corner against the true constraints.","A phantom density point blocked progress three times until the exact region was used."],
+["Two selectors and a crossing","When each of two constructions fails exactly where the other succeeds, split on a parameter and prove the crossing.","A rank-gap split meeting at p = 1/15 on a face of the Vega problem."],
+["Rank instead of uniform selection","If choosing a uniform share of each class costs far more than real examples, select by degree rank.","A heavy tripartite block went from 0.0326 uniform to under 0.02 ranked."],
+["Grow the menu before tightening the relaxation","At a failing cell's worst point, compute the exact best half and add it to the menu.","Menu growth closed a whole shape; a semidefinite strengthening added under one percent."],
+["Gate on the true cost driver","Before rejecting a method as too expensive, measure the quantity that actually drives its cost.","The engine's planted-problem lesson: live set of 2 vertices, not a component of 92 to 108."],
+["Stop on falling returns","If two passes in a row use the same kind of move and close less each time, change the representation.","Thin-band refinements stalled until the problem was recast as a two-selector dichotomy."]];
+document.getElementById('mt').innerHTML=M.map(r=>'<tr>'+r.map((c,i)=>`<td${i?'':' style="font-weight:600"'}>${esc(c)}</td>`).join('')+'</tr>').join('');
+}
+</script>
+</body>
+</html>
